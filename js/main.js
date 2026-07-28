@@ -135,7 +135,7 @@ const DB = {
       {
         "id": 3,
         "degree": "PhD Candidate in Information Systems",
-        "institution": "University / Institute",
+        "institution": "Can Tho University",
         "year": "2025 - Present",
         "status": "In Progress"
       },
@@ -289,8 +289,8 @@ const DB = {
     "experience_years": 13,
     "courses_taught": 15,
     "publications": 20,
-    "citations": 150,
-    "h_index": 5
+    "citations": 250,
+    "h_index": 9
   }
 };
 
