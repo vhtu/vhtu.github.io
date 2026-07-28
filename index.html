@@ -1,13 +1,174 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Võ Hoàng Tú - Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light">
+  <header class="header">
+    <div class="container header-container">
+      <a href="#" class="logo">VHT<span style="color: var(--primary);">.</span></a>
+      <nav class="nav-links">
+        <a href="#about" data-i18n="nav.about">Giới thiệu</a>
+        <a href="#teaching" data-i18n="nav.teaching">Giảng dạy</a>
+        <a href="#research" data-i18n="nav.research">Nghiên cứu</a>
+        <a href="#statistics" data-i18n="nav.statistics">Thống kê</a>
+        <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
+      </nav>
+      <div class="header-controls">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+        <button id="lang-toggle" class="icon-btn" aria-label="Toggle language"><i class="fas fa-globe"></i> <span id="current-lang">EN</span></button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-only"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#about" data-i18n="nav.about" class="mobile-link">Giới thiệu</a>
+      <a href="#teaching" data-i18n="nav.teaching" class="mobile-link">Giảng dạy</a>
+      <a href="#research" data-i18n="nav.research" class="mobile-link">Nghiên cứu</a>
+      <a href="#statistics" data-i18n="nav.statistics" class="mobile-link">Thống kê</a>
+      <a href="#contact" data-i18n="nav.contact" class="mobile-link">Liên hệ</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+      <div class="container hero-container">
+        <div class="hero-content reveal">
+          <p class="greeting" data-i18n="hero.greeting">Xin chào, tôi là</p>
+          <h1 class="name">Võ Hoàng Tú</h1>
+          <div class="typewriter-container">
+            <span id="typewriter-text" class="typewriter-text"></span><span class="cursor">|</span>
+          </div>
+          <p class="description" data-i18n="hero.description">Tôi là giảng viên và nhà nghiên cứu trong lĩnh vực Công nghệ thông tin với hơn 13 năm kinh nghiệm giảng dạy. Hiện đang công tác tại Đại học FPT Cần Thơ và theo học chương trình nghiên cứu sinh ngành Hệ thống thông tin.</p>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary"><i class="fas fa-download"></i> <span data-i18n="hero.download_cv">Tải CV</span></a>
+            <a href="#research" class="btn btn-outline"><i class="fas fa-book-open"></i> <span data-i18n="hero.view_pubs">Xem công bố</span></a>
+          </div>
+        </div>
+        <div class="hero-image-wrapper reveal">
+          <div class="hero-image-glow"></div>
+          <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&q=80&w=400&h=400" alt="Avatar" class="hero-image">
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section bg-alt">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="about.title">Giới thiệu</h2>
+        <div class="timeline-container">
+          <div class="timeline-column reveal">
+            <h3 class="timeline-title"><i class="fas fa-graduation-cap"></i> <span data-i18n="about.education">Học vấn</span></h3>
+            <div class="timeline" id="education-timeline"></div>
+          </div>
+          <div class="timeline-column reveal">
+            <h3 class="timeline-title"><i class="fas fa-briefcase"></i> <span data-i18n="about.experience">Kinh nghiệm làm việc</span></h3>
+            <div class="timeline" id="experience-timeline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHING SECTION -->
+    <section id="teaching" class="section">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="teaching.title">Giảng dạy</h2>
+        <div class="grid teaching-grid" id="teaching-grid"></div>
+      </div>
+    </section>
+
+    <!-- RESEARCH SECTION -->
+    <section id="research" class="section bg-alt">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="research.title">Nghiên cứu</h2>
+        <div class="research-list" id="research-list"></div>
+      </div>
+    </section>
+
+    <!-- STATISTICS SECTION -->
+    <section id="statistics" class="section statistics-section">
+      <div class="container">
+        <div class="grid stats-grid" id="stats-grid"></div>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Gallery</h2>
+        <div class="grid gallery-grid">
+          <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800" alt="Gallery"></div>
+          <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1577412647305-991150c7d163?auto=format&fit=crop&q=80&w=800" alt="Gallery"></div>
+          <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&q=80&w=800" alt="Gallery"></div>
+          <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800" alt="Gallery"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section bg-alt">
+      <div class="container contact-container">
+        <div class="contact-info reveal">
+          <h2 class="section-title align-left" data-i18n="contact.title">Liên hệ</h2>
+          <p class="contact-desc">Hãy liên hệ với tôi để cùng nhau trao đổi về nghiên cứu và giảng dạy.</p>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <strong>Email</strong>
+              <p>Updating...</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <strong>Địa điểm</strong>
+              <p>Cần Thơ, Việt Nam</p>
+            </div>
+          </div>
+          <div class="qr-code">
+            <div class="qr-placeholder">QR Code</div>
+            <p>Scan to connect</p>
+          </div>
+        </div>
+        <form class="contact-form reveal">
+          <div class="form-group">
+            <label data-i18n="contact.name">Tên của bạn</label>
+            <input type="text" class="form-control" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="contact.email">Email của bạn</label>
+            <input type="email" class="form-control" placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="contact.message">Tin nhắn</label>
+            <textarea class="form-control" rows="5" placeholder="Bạn muốn trao đổi gì?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-full"><span data-i18n="contact.send">Gửi tin nhắn</span> <i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <h2>VHT<span style="color: var(--primary)">.</span></h2>
+        <p>&copy; <span id="current-year"></span> Võ Hoàng Tú. All Rights Reserved.</p>
+      </div>
+      <div class="footer-social">
+        <a href="https://scholar.google.com/citations?user=zfPRwAoAAAAJ&hl=vi" target="_blank" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+        <a href="https://www.researchgate.net/profile/Hoang-Tu-Vo?ev=prf_overview" target="_blank" title="ResearchGate"><i class="fas fa-book-open"></i></a>
+        <a href="#" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
 </html>
