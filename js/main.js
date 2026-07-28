@@ -128,13 +128,177 @@ function animateCounters(el) {
   }, 16);
 }
 
-// --- Fetch and Render JSON Data ---
-async function loadData() {
+// --- JSON Data Embedded ---
+const DB = {
+  timeline: {
+    "education": [
+      {
+        "id": 3,
+        "degree": "PhD Candidate in Information Systems",
+        "institution": "University / Institute",
+        "year": "2025 - Present",
+        "status": "In Progress"
+      },
+      {
+        "id": 2,
+        "degree": "Master of Information Systems",
+        "institution": "Can Tho University",
+        "year": "2014",
+        "status": "Completed"
+      },
+      {
+        "id": 1,
+        "degree": "Bachelor of Computer Science",
+        "institution": "Can Tho University",
+        "major": "Computer Science",
+        "year": "2011",
+        "status": "Completed"
+      }
+    ],
+    "experience": [
+      {
+        "id": 2,
+        "position": "Lecturer",
+        "department": "Faculty of Information Technology",
+        "institution": "FPT University Can Tho Campus",
+        "period": "September 2022 – Present"
+      },
+      {
+        "id": 1,
+        "position": "Lecturer",
+        "department": "Faculty of Information and Communication Technology",
+        "institution": "Can Tho Economic - Technical College",
+        "period": "October 2012 – August 2022"
+      }
+    ]
+  },
+  teaching: [
+    {
+      "id": 1,
+      "name": "Computer Vision",
+      "description": "Introduction to image processing, feature extraction, and deep learning models for vision.",
+      "category": "AI",
+      "icon": "Eye"
+    },
+    {
+      "id": 2,
+      "name": "Java Web Application Development",
+      "description": "Building robust web applications using Java Enterprise technologies.",
+      "category": "Software Engineering",
+      "icon": "Code"
+    },
+    {
+      "id": 3,
+      "name": "Hibernate and Spring Framework",
+      "description": "Advanced enterprise application development with Spring Boot and Hibernate ORM.",
+      "category": "Software Engineering",
+      "icon": "Layers"
+    },
+    {
+      "id": 4,
+      "name": "Object-Oriented Programming",
+      "description": "Core concepts of OOP including inheritance, polymorphism, encapsulation, and abstraction.",
+      "category": "Programming",
+      "icon": "Box"
+    },
+    {
+      "id": 5,
+      "name": "Data Structures and Algorithms",
+      "description": "Fundamental data structures and algorithm analysis techniques.",
+      "category": "Computer Science",
+      "icon": "Database"
+    },
+    {
+      "id": 6,
+      "name": "Programming Fundamentals",
+      "description": "Introduction to programming concepts and logic building.",
+      "category": "Programming",
+      "icon": "Terminal"
+    },
+    {
+      "id": 7,
+      "name": "Introduction to Computer Science",
+      "description": "Overview of computer systems, networks, and basic computation theory.",
+      "category": "Computer Science",
+      "icon": "Cpu"
+    },
+    {
+      "id": 8,
+      "name": "Computer Organization and Architecture",
+      "description": "Inner workings of computer systems, memory hierarchy, and CPU design.",
+      "category": "Computer Science",
+      "icon": "Server"
+    },
+    {
+      "id": 9,
+      "name": "Software Requirement",
+      "description": "Eliciting, analyzing, and documenting software requirements.",
+      "category": "Software Engineering",
+      "icon": "FileText"
+    },
+    {
+      "id": 10,
+      "name": "Software Architecture and Design",
+      "description": "Designing scalable, maintainable software architectures and design patterns.",
+      "category": "Software Engineering",
+      "icon": "PenTool"
+    },
+    {
+      "id": 11,
+      "name": "OOP with Java Lab",
+      "description": "Practical sessions on implementing Object-Oriented principles using Java.",
+      "category": "Programming",
+      "icon": "Monitor"
+    }
+  ],
+  publications: [
+    {
+      "id": 1,
+      "title": "A Survey on Computer Vision Techniques for Traffic Sign Recognition",
+      "year": 2024,
+      "venue": "IEEE Access",
+      "citations": 45,
+      "link": "#"
+    },
+    {
+      "id": 2,
+      "title": "Machine Learning Approaches in Educational Technology: A Systematic Review",
+      "year": 2023,
+      "venue": "Journal of Educational Computing Research",
+      "citations": 32,
+      "link": "#"
+    },
+    {
+      "id": 3,
+      "title": "Applying Deep Learning for Anomaly Detection in Information Systems",
+      "year": 2022,
+      "venue": "International Conference on Information Systems",
+      "citations": 28,
+      "link": "#"
+    },
+    {
+      "id": 4,
+      "title": "Software Architecture Patterns for Scalable AI Applications",
+      "year": 2021,
+      "venue": "Software Engineering Journal",
+      "citations": 56,
+      "link": "#"
+    }
+  ],
+  stats: {
+    "experience_years": 13,
+    "courses_taught": 15,
+    "publications": 20,
+    "citations": 150,
+    "h_index": 5
+  }
+};
+
+// --- Render Embedded Data ---
+function loadData() {
   try {
     // Timeline
-    const timelineRes = await fetch('data/timeline.json');
-    const timeline = await timelineRes.json();
-    
+    const timeline = DB.timeline;
     const eduHtml = timeline.education.map(item => `
       <div class="timeline-item reveal">
         <span class="timeline-badge">${item.year} • ${item.status}</span>
@@ -156,10 +320,7 @@ async function loadData() {
     document.getElementById('experience-timeline').innerHTML = expHtml;
 
     // Teaching
-    const teachingRes = await fetch('data/teaching.json');
-    const teaching = await teachingRes.json();
-    
-    // Map lucide names to font-awesome manually for simplicity
+    const teaching = DB.teaching;
     const iconMap = {
       'Eye': 'fa-eye', 'Code': 'fa-code', 'Layers': 'fa-layer-group', 'Box': 'fa-box',
       'Database': 'fa-database', 'Terminal': 'fa-terminal', 'Cpu': 'fa-microchip',
@@ -179,8 +340,7 @@ async function loadData() {
     document.getElementById('teaching-grid').innerHTML = teachingHtml;
 
     // Publications
-    const pubsRes = await fetch('data/publications.json');
-    const pubs = await pubsRes.json();
+    const pubs = DB.publications;
     const pubsHtml = pubs.map(pub => `
       <div class="research-card reveal">
         <div class="research-icon"><i class="fas fa-book-open"></i></div>
@@ -198,8 +358,7 @@ async function loadData() {
     document.getElementById('research-list').innerHTML = pubsHtml;
 
     // Stats
-    const statsRes = await fetch('data/stats.json');
-    const stats = await statsRes.json();
+    const stats = DB.stats;
     const statsHtml = `
       <div class="stat-item reveal">
         <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
@@ -236,7 +395,7 @@ async function loadData() {
     applyTranslation();
 
   } catch (error) {
-    console.error("Error loading JSON data:", error);
+    console.error("Error rendering data:", error);
   }
 }
 
