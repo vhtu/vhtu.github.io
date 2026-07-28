@@ -1,0 +1,42 @@
+{
+  "education": [
+    {
+      "id": 3,
+      "degree": "PhD Candidate in Information Systems",
+      "institution": "University / Institute",
+      "year": "2025 - Present",
+      "status": "In Progress"
+    },
+    {
+      "id": 2,
+      "degree": "Master of Information Systems",
+      "institution": "Can Tho University",
+      "year": "2014",
+      "status": "Completed"
+    },
+    {
+      "id": 1,
+      "degree": "Bachelor of Computer Science",
+      "institution": "Can Tho University",
+      "major": "Computer Science",
+      "year": "2011",
+      "status": "Completed"
+    }
+  ],
+  "experience": [
+    {
+      "id": 2,
+      "position": "Lecturer",
+      "department": "Faculty of Information Technology",
+      "institution": "FPT University Can Tho Campus",
+      "period": "September 2022 – Present"
+    },
+    {
+      "id": 1,
+      "position": "Lecturer",
+      "department": "Faculty of Information and Communication Technology",
+      "institution": "Can Tho Economic - Technical College",
+      "period": "October 2012 – August 2022"
+    }
+  ]
+}

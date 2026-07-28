@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1E3A8A;
+  --color-primary-light: #2563EB;
+  --color-primary-dark: #1E3A8A;
+  --color-bg-light: #F3F4F6;
+  --color-bg-dark: #111827;
+  --color-card-light: #FFFFFF;
+  --color-card-dark: #1F2937;
+  --color-text-light: #1F2937;
+  --color-text-dark: #F9FAFB;
+  --color-text-muted-light: #6B7280;
+  --color-text-muted-dark: #9CA3AF;
+}
+
+@layer base {
+  :root {
+    --bg: var(--color-bg-light);
+    --card: var(--color-card-light);
+    --text: var(--color-text-light);
+    --text-muted: var(--color-text-muted-light);
+  }
+
+  .dark {
+    --bg: var(--color-bg-dark);
+    --card: var(--color-card-dark);
+    --text: var(--color-text-dark);
+    --text-muted: var(--color-text-muted-dark);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+}
+
+@layer utilities {
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
