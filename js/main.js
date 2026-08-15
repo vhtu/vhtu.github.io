@@ -288,7 +288,7 @@ const DB = {
   stats: {
     "experience_years": 13,
     "courses_taught": 15,
-    "publications": 20,
+    "publications": 25,
     "citations": 250,
     "h_index": 9
   }
